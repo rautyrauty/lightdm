@@ -165,6 +165,8 @@ TESTS = \
 	test-switch-to-guest-fail-resettable \
 	test-switch-to-user \
 	test-switch-to-user-disabled \
+	test-switch-to-unknown-user-disabled \
+	test-switch-to-unknown-user \
 	test-switch-to-user-no-password \
 	test-switch-to-user-active \
 	test-switch-to-user-existing \
@@ -577,6 +579,8 @@ EXTRA_DIST = \
 	scripts/switch-to-users.conf \
 	scripts/switch-to-user-active.conf \
 	scripts/switch-to-user-disabled.conf \
+	scripts/switch-to-unknown-user-disabled.conf \
+	scripts/switch-to-unknown-user.conf \
 	scripts/switch-to-user-existing.conf \
 	scripts/switch-to-user-existing-no-password.conf \
 	scripts/switch-to-user-existing-resettable.conf \

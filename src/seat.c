@@ -998,7 +998,7 @@ create_user_session (Seat *seat, const gchar *username, gboolean autostart)
     l_debug (seat, "Creating user session");
 
     /* Load user preferences */
-    gboolean login_unknown = FALSE;
+    gboolean login_unknown;
 
     if (seat_get_string_property (seat, "login-unknown"))
         login_unknown = seat_get_boolean_property (seat, "login-unknown");
@@ -1011,8 +1011,8 @@ create_user_session (Seat *seat, const gchar *username, gboolean autostart)
         l_debug (seat, "Can't login unknown user '%s'", username);
         return NULL;
     }
-    const gchar *session_name = user_get_xsession (user);
-    const gchar *language = user_get_language (user);
+    const gchar *session_name = user ? user_get_xsession (user) : NULL;
+    const gchar *language = user ? user_get_language (user) : NULL;
 
     /* Override session for autologin if configured */
     if (autostart)
@@ -1524,6 +1524,8 @@ seat_switch_to_user (Seat *seat, const gchar *username, const gchar *session_nam
 
     /* Attempt to authenticate them */
     session = create_user_session (seat, username, FALSE);
+    if (!session)
+        return FALSE;
     g_signal_connect (session, SESSION_SIGNAL_AUTHENTICATION_COMPLETE, G_CALLBACK (switch_authentication_complete_cb), seat);
     session_set_pam_service (session, seat_get_string_property (seat, "pam-service"));
 
